@@ -1,0 +1,480 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OLIVÉ — Una casa de joyería de lujo donde la belleza atemporal se encuentra con la feminidad moderna. Descubre colecciones editoriales y piezas diseñadas para perdurar.">
+  <title>OLIVÉ — Joyería y accesorios atemporales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ==================== ENCABEZADO ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span>
+      </button>
+
+      <a href="#home" class="brand-logo" aria-label="Inicio de OLIVÉ">
+        <span class="brand-wordmark">OLIVÉ</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <button class="menu-close" id="menu-close" aria-label="Cerrar menú">
+          <span></span><span></span>
+        </button>
+        <p class="mobile-nav-label">Menú</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home">Inicio</a></li>
+          <li><a class="nav-link" href="#collections">Colecciones</a></li>
+          <li><a class="nav-link" href="#bestsellers">Favoritos</a></li>
+          <li><a class="nav-link" href="#our-story">Nuestra historia</a></li>
+          <li><a class="nav-link" href="#contact">Contacto</a></li>
+        </ul>
+        <div class="mobile-nav-foot">
+          <p class="mobile-nav-brand">OLIVÉ</p>
+          <p class="mobile-nav-tag">Joyería y accesorios atemporales</p>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn search-toggle" id="search-toggle" aria-label="Abrir búsqueda" aria-expanded="false" aria-controls="search-panel">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="icon-btn cart-toggle" id="cart-toggle" aria-label="Abrir carrito" aria-expanded="false" aria-controls="cart-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8V6a6 6 0 1 1 12 0v2"></path>
+            <path d="M3 8h18l-1 13H4L3 8z"></path>
+          </svg>
+          <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel de búsqueda -->
+    <div class="search-panel" id="search-panel" aria-hidden="true">
+      <div class="search-panel-inner">
+        <label class="sr-only" for="site-search">Buscar en la colección</label>
+        <input type="text" id="site-search" class="search-input" placeholder="Busca una pieza..." autocomplete="off">
+        <button class="search-close" id="search-close" aria-label="Cerrar búsqueda">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <p class="search-hint" id="search-hint">Prueba con “aretes”, “anillo” o “collar”.</p>
+    </div>
+  </header>
+
+  <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+
+  <!-- ==================== CARRITO ==================== -->
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-labelledby="cart-title" role="dialog">
+    <div class="cart-drawer-inner">
+      <div class="cart-header">
+        <div>
+          <p class="cart-eyebrow">Tu selección</p>
+          <h2 class="cart-title" id="cart-title">Bolsa de compras</h2>
+        </div>
+        <button class="icon-btn cart-close" id="cart-close" aria-label="Cerrar carrito">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="cart-body" id="cart-items">
+        <!-- Artículos del carrito renderizados por JS -->
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-line">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="cart-line cart-line-total">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <p class="cart-note">El envío y los impuestos se calculan al finalizar la compra. Envoltorio de regalo de cortesía en cada pedido.</p>
+        <button class="btn-primary btn-full" id="checkout-btn">Finalizar compra</button>
+        <p class="cart-checkout-msg" id="checkout-msg" aria-live="polite"></p>
+      </div>
+    </div>
+  </aside>
+  <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+
+  <main id="home">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" aria-label="Introducción">
+      <div class="hero-media">
+        <div class="hero-image-wrap">
+          <img src="img/portada.hero.jpg" alt="Retrato editorial de joyería OLIVÉ con elegantes piezas doradas" class="hero-image" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow hero-eyebrow reveal">
+          <span class="eyebrow-line"></span>
+          <span>El arte de adornar</span>
+        </p>
+        <h1 class="hero-title reveal">
+          <span class="hero-title-line">La belleza</span>
+          <span class="hero-title-line hero-title-italic">que perdura.</span>
+        </h1>
+        <p class="hero-lead reveal">
+          Joyería diseñada para guardar recuerdos, celebrar la individualidad
+          y convertirse en parte de quien eres.
+        </p>
+        <div class="hero-cta reveal">
+          <a href="#collections" class="btn-primary">Descubrir la colección</a>
+          <a href="#our-story" class="hero-link">Conoce nuestra historia</a>
+        </div>
+      </div>
+
+      <div class="hero-aside">
+        <p class="hero-aside-text">OLIVÉ / 2026</p>
+      </div>
+
+      <div class="hero-scroll">
+        <span class="hero-scroll-line"></span>
+        <span class="hero-scroll-text">Desplazar</span>
+      </div>
+
+      <div class="hero-bottom">
+        <span class="hero-bottom-label">Joyería fina y accesorios</span>
+        <span class="hero-bottom-label">Creada para ser recordada</span>
+      </div>
+    </section>
+
+    <!-- ==================== MANIFIESTO ==================== -->
+    <div class="manifesto" aria-label="Manifiesto de marca">
+      <div class="manifesto-inner">
+        <p class="manifesto-text reveal">
+          <span class="manifesto-accent">Piezas atemporales,</span> creadas para la mujer que lleva su historia.
+        </p>
+        <div class="manifesto-details reveal">
+          <span>Alma vintage</span>
+          <span class="manifesto-dot" aria-hidden="true"></span>
+          <span>Gracia moderna</span>
+          <span class="manifesto-dot" aria-hidden="true"></span>
+          <span>Lujo cotidiano</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== COLECCIONES ==================== -->
+    <section class="section section-collections" id="collections" aria-labelledby="collections-title">
+      <div class="section-heading section-heading-row">
+        <div class="section-heading-left">
+          <p class="eyebrow reveal"><span class="eyebrow-line"></span><span>Las colecciones</span></p>
+          <h2 class="section-title reveal" id="collections-title">Tres expresiones,<br><em>una misma esencia.</em></h2>
+        </div>
+        <p class="section-lead reveal">
+          Cada colección es un capítulo: inspirada en la naturaleza, la memoria y la serena fuerza de la elegancia femenina.
+        </p>
+      </div>
+
+      <div class="collections-layout">
+        <article class="collection-card collection-card-large reveal">
+          <a class="collection-media" href="#catalog" data-filter-link="all" aria-label="Explorar la colección Edición Botánica">
+            <img src="img/collection-1.jpg" alt="Colección Edición Botánica con joyería de inspiración orgánica" loading="lazy">
+            <div class="collection-overlay"></div>
+            <div class="collection-content">
+              <p class="collection-index">01 / 03</p>
+              <p class="collection-name">Edición<br>Botánica</p>
+              <span class="collection-cta">Descubrir la colección</span>
+            </div>
+          </a>
+          <p class="collection-caption">Formas orgánicas, suavizadas por la luz.</p>
+        </article>
+
+        <div class="collection-side">
+          <article class="collection-card reveal">
+            <a class="collection-media" href="#catalog" data-filter-link="all" aria-label="Explorar la colección Hora Dorada">
+              <img src="img/collection-2.jpg" alt="Colección Hora Dorada con piezas de joyería en tonos cálidos" loading="lazy">
+              <div class="collection-overlay"></div>
+              <div class="collection-content">
+                <p class="collection-index">02 / 03</p>
+                <p class="collection-name">Hora<br>Dorada</p>
+                <span class="collection-cta">Descubrir</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="collection-card reveal">
+            <a class="collection-media" href="#catalog" data-filter-link="all" aria-label="Explorar la colección Formas de Herencia">
+              <img src="img/collection-3.jpg" alt="Colección Formas de Herencia con siluetas de joyería atemporales" loading="lazy">
+              <div class="collection-overlay"></div>
+              <div class="collection-content">
+                <p class="collection-index">03 / 03</p>
+                <p class="collection-name">Formas de<br>Herencia</p>
+                <span class="collection-cta">Descubrir</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAVORITOS ==================== -->
+    <section class="section section-bestsellers" id="bestsellers" aria-labelledby="bestsellers-title">
+      <div class="section-heading section-heading-row">
+        <div class="section-heading-left">
+          <p class="eyebrow reveal"><span class="eyebrow-line"></span><span>Los más queridos</span></p>
+          <h2 class="section-title reveal" id="bestsellers-title">Las piezas a las que<br><em>siempre vuelven.</em></h2>
+        </div>
+        <a href="#catalog" class="line-link reveal">Ver todas las piezas</a>
+      </div>
+
+      <div class="products-grid bestsellers-grid" id="bestsellers-grid">
+        <!-- Renderizado por JS -->
+      </div>
+    </section>
+
+    <!-- ==================== BANNER EDITORIAL ==================== -->
+    <section class="editorial-banner" aria-label="Declaración de marca">
+      <div class="editorial-banner-inner">
+        <p class="editorial-banner-label reveal">La filosofía de OLIVÉ</p>
+        <h2 class="editorial-banner-quote reveal">
+          “La joyería es la forma más <em>silenciosa</em><br class="br-desktop"> de decir algo <em>inolvidable.</em>”
+        </h2>
+        <div class="editorial-banner-signature reveal">
+          <span class="signature-line"></span>
+          <span class="signature-text">OLIVÉ</span>
+          <span class="signature-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CATÁLOGO ==================== -->
+    <section class="section section-catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading section-heading-row catalog-heading">
+        <div class="section-heading-left">
+          <p class="eyebrow reveal"><span class="eyebrow-line"></span><span>El catálogo</span></p>
+          <h2 class="section-title reveal" id="catalog-title">Encuentra tu<br><em>pieza distintiva.</em></h2>
+        </div>
+        <p class="section-lead reveal">Joyería cuidadosamente seleccionada, diseñada para usarse, amarse y conservarse.</p>
+      </div>
+
+      <div class="catalog-toolbar reveal">
+        <div class="filter-group" aria-label="Filtrar productos por categoría">
+          <button class="filter-btn active" data-filter="all">Todo</button>
+          <button class="filter-btn" data-filter="earrings">Aretes</button>
+          <button class="filter-btn" data-filter="necklaces">Collares</button>
+          <button class="filter-btn" data-filter="rings">Anillos</button>
+          <button class="filter-btn" data-filter="bracelets">Pulseras</button>
+        </div>
+        <p class="catalog-count"><span id="catalog-count">8</span> piezas</p>
+      </div>
+
+      <div class="products-grid catalog-grid" id="catalog-grid">
+        <!-- Renderizado por JS -->
+      </div>
+
+      <p class="catalog-empty" id="catalog-empty" aria-live="polite">Ninguna pieza coincide con tu búsqueda. Prueba con otra palabra o limpia el filtro.</p>
+    </section>
+
+    <!-- ==================== NUESTRA HISTORIA ==================== -->
+    <section class="section section-story" id="our-story" aria-labelledby="story-title">
+      <div class="story-layout">
+        <div class="story-media reveal">
+          <div class="story-media-main">
+            <img src="img/History.jpg" alt="Fotografía editorial que representa el espíritu atemporal de OLIVÉ" loading="lazy">
+          </div>
+          <div class="story-media-inset">
+            <img src="img/foto.jpg" alt="Detalle delicado de joyería que captura la esencia de OLIVÉ" loading="lazy">
+          </div>
+          <div class="story-media-note">
+            <span>Desde</span>
+            <span class="story-media-note-year">2026</span>
+          </div>
+        </div>
+
+        <div class="story-content reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Nuestra historia</span></p>
+          <h2 class="section-title story-title" id="story-title">Más que un accesorio.<br><em>Un reflejo de ti.</em></h2>
+          <div class="story-text">
+            <p class="story-lead">
+              La joyería es más que un accesorio. Es un reflejo de la individualidad, los recuerdos y la belleza atemporal.
+            </p>
+            <p>
+              OLIVÉ nació del amor por las piezas que se sienten personales: esas joyas que guardan un estado de ánimo, un momento, un significado. Creemos que la belleza vive en los detalles: la curva de un colgante, la calidez del dorado, la confianza serena de algo hecho para durar.
+            </p>
+            <p>
+              Cada pieza de nuestro universo se elige con una mirada editorial y un corazón sensible, uniendo el alma vintage con la feminidad moderna. Porque la joyería más hermosa no solo se lleva: se atesora.
+            </p>
+          </div>
+          <div class="story-signature">
+            <p class="story-signature-mark">OLIVÉ</p>
+            <p class="story-signature-sub">Joyería y accesorios atemporales</p>
+          </div>
+          <a href="#catalog" class="line-link">Explorar las piezas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VALORES ==================== -->
+    <div class="values-strip" aria-label="Valores de la marca">
+      <div class="value-item reveal">
+        <p class="value-number">01</p>
+        <h3 class="value-title">Diseño atemporal</h3>
+        <p class="value-text">Piezas que trascienden temporadas y tendencias.</p>
+      </div>
+      <div class="value-item reveal">
+        <p class="value-number">02</p>
+        <h3 class="value-title">Esencia femenina</h3>
+        <p class="value-text">Delicadeza, confianza y una belleza profundamente personal.</p>
+      </div>
+      <div class="value-item reveal">
+        <p class="value-number">03</p>
+        <h3 class="value-title">Detalles cuidados</h3>
+        <p class="value-text">Cada curva, textura y acabado pensado con intención.</p>
+      </div>
+    </div>
+
+    <!-- ==================== CONTACTO ==================== -->
+    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-layout">
+        <div class="contact-intro reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>Contacto</span></p>
+          <h2 class="section-title" id="contact-title">Creemos algo<br><em>hermoso juntas.</em></h2>
+          <p class="contact-lead">
+            ¿Tienes una pregunta sobre una pieza, un pedido o una colaboración? Nos encantará escucharte.
+          </p>
+          <div class="contact-details">
+            <div class="contact-detail">
+              <p class="contact-detail-label">Correo</p>
+              <p class="contact-detail-value">hello@olive-jewelry.com</p>
+            </div>
+            <div class="contact-detail">
+              <p class="contact-detail-label">Horario del atelier</p>
+              <p class="contact-detail-value">Lunes a viernes, 9:00 — 18:00</p>
+            </div>
+            <div class="contact-detail">
+              <p class="contact-detail-label">Síguenos</p>
+              <div class="contact-socials">
+                <a href="https://www.instagram.com/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.3" cy="6.7" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+                </a>
+                <a href="https://www.pinterest.com/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 21l2.5-7"></path><path d="M10.5 14c.5 1.5 1.8 2.5 3.3 2.5 2.8 0 4.7-2.6 4.7-5.8 0-3.1-2.5-5.7-6.2-5.7-4 0-6.3 2.9-6.3 5.8 0 1.1.4 2.1 1.3 2.6"></path></svg>
+                </a>
+                <a href="https://www.facebook.com/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3h-3a5 5 0 0 0-5 5v3H7v4h3v6h4v-6h3.5l.5-4H14V8a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal">
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="contact-name" class="form-label">Nombre</label>
+                <input type="text" id="contact-name" name="name" class="form-input" placeholder="Tu nombre completo" autocomplete="name" required>
+                <p class="field-error" id="error-name" aria-live="polite"></p>
+              </div>
+              <div class="form-field">
+                <label for="contact-email" class="form-label">Correo electrónico</label>
+                <input type="email" id="contact-email" name="email" class="form-input" placeholder="tu@correo.com" autocomplete="email" required>
+                <p class="field-error" id="error-email" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="contact-subject" class="form-label">Asunto</label>
+              <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="¿Cómo podemos ayudarte?" required>
+              <p class="field-error" id="error-subject" aria-live="polite"></p>
+            </div>
+            <div class="form-field">
+              <label for="contact-message" class="form-label">Mensaje</label>
+              <textarea id="contact-message" name="message" class="form-input form-textarea" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+              <p class="field-error" id="error-message" aria-live="polite"></p>
+            </div>
+            <div class="form-footer">
+              <p class="form-note">Normalmente respondemos en un plazo de 24 a 48 horas.</p>
+              <button type="submit" class="btn-primary">Enviar mensaje</button>
+            </div>
+            <div class="form-feedback" id="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PIE DE PÁGINA ==================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">OLIVÉ</p>
+        <p class="footer-tagline">Joyería atemporal, creada para perdurar.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/" class="social-link social-link-light" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.3" cy="6.7" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+          </a>
+          <a href="https://www.pinterest.com/" class="social-link social-link-light" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 21l2.5-7"></path><path d="M10.5 14c.5 1.5 1.8 2.5 3.3 2.5 2.8 0 4.7-2.6 4.7-5.8 0-3.1-2.5-5.7-6.2-5.7-4 0-6.3 2.9-6.3 5.8 0 1.1.4 2.1 1.3 2.6"></path></svg>
+          </a>
+          <a href="https://www.facebook.com/" class="social-link social-link-light" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3h-3a5 5 0 0 0-5 5v3H7v4h3v6h4v-6h3.5l.5-4H14V8a1 1 0 0 1 1-1h3z"></path></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <p class="footer-label">Navegación</p>
+        <ul class="footer-links">
+          <li><a href="#home">Inicio</a></li>
+          <li><a href="#collections">Colecciones</a></li>
+          <li><a href="#bestsellers">Favoritos</a></li>
+          <li><a href="#our-story">Nuestra historia</a></li>
+          <li><a href="#contact">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nav">
+        <p class="footer-label">Colecciones</p>
+        <ul class="footer-links">
+          <li><a href="#catalog" data-filter-link="earrings">Aretes</a></li>
+          <li><a href="#catalog" data-filter-link="necklaces">Collares</a></li>
+          <li><a href="#catalog" data-filter-link="rings">Anillos</a></li>
+          <li><a href="#catalog" data-filter-link="bracelets">Pulseras</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <p class="footer-label">Contacto</p>
+        <ul class="footer-links">
+          <li><span class="footer-contact-text">hello@olive-jewelry.com</span></li>
+          <li><span class="footer-contact-text">Lunes a viernes, 9:00 — 18:00</span></li>
+        </ul>
+        <p class="footer-note">Una casa de joyería de lujo ficticia,<br>creada para la mujer moderna.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 OLIVÉ. Todos los derechos reservados.</p>
+      <p class="footer-copy footer-copy-right">Diseñado con cuidado.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Volver arriba">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
